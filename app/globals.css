@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 导入Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap');
+
+/* 基础样式 */
+@layer base {
+  html {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  }
+  
+  body {
+    @apply bg-warm-white text-soft-black;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  
+  * {
+    @apply transition-colors duration-200 ease-out;
+  }
+}
+
+/* 组件样式 */
+@layer components {
+  /* 卡片样式 */
+  .card {
+    @apply bg-white border border-border-light rounded-lg shadow-sm;
+  }
+  
+  .card-hover {
+    @apply hover:shadow-md hover:border-accent-blue/20 transition-all duration-200;
+  }
+  
+  /* 按钮样式 */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent-blue/20 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply bg-accent-blue text-white hover:bg-blue-600 focus:ring-blue-500;
+  }
+  
+  .btn-secondary {
+    @apply bg-warm-white text-soft-black border border-border-light hover:bg-gray-50;
+  }
+  
+  .btn-ghost {
+    @apply text-soft-black hover:bg-gray-100;
+  }
+  
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+  
+  .btn-md {
+    @apply px-4 py-2 text-base;
+  }
+  
+  .btn-lg {
+    @apply px-6 py-3 text-lg;
+  }
+  
+  /* 输入框样式 */
+  .input {
+    @apply w-full px-4 py-3 bg-white border border-border-light rounded-md text-soft-black placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-blue/20 focus:border-accent-blue transition-all duration-200;
+  }
+  
+  .input-error {
+    @apply border-error focus:ring-error/20 focus:border-error;
+  }
+  
+  /* 文本样式 */
+  .text-h1 {
+    @apply text-3xl font-medium text-soft-black;
+  }
+  
+  .text-h2 {
+    @apply text-xl font-medium text-soft-black;
+  }
+  
+  .text-h3 {
+    @apply text-lg font-medium text-soft-black;
+  }
+  
+  .text-body {
+    @apply text-base font-normal text-soft-black;
+  }
+  
+  .text-caption {
+    @apply text-sm font-normal text-text-secondary;
+  }
+  
+  .text-small {
+    @apply text-xs font-normal text-text-secondary;
+  }
+  
+  /* 状态指示器 */
+  .status-indicator {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .status-pending {
+    @apply bg-gray-100 text-gray-800;
+  }
+  
+  .status-completed {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .status-skipped {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  
+  /* 进度条 */
+  .progress-bar {
+    @apply w-full bg-gray-200 rounded-full h-2 overflow-hidden;
+  }
+  
+  .progress-fill {
+    @apply bg-accent-blue h-full rounded-full transition-all duration-300 ease-out;
+  }
+  
+  /* 加载动画 */
+  .loading-spinner {
+    @apply animate-spin rounded-full border-2 border-border-light border-t-accent-blue h-6 w-6;
+  }
+  
+  .loading-dots {
+    @apply inline-flex space-x-1;
+  }
+  
+  .loading-dot {
+    @apply w-2 h-2 bg-accent-blue rounded-full animate-bounce;
+  }
+  
+  .loading-dot:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  
+  .loading-dot:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+}
+
+/* 工具类 */
+@layer utilities {
+  /* 滚动条样式 */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #CBD5E0 #F7FAFC;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #F7FAFC;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #CBD5E0;
+    border-radius: 3px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #A0AEC0;
+  }
+  
+  /* 焦点样式 */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-accent-blue/20 focus:border-accent-blue;
+  }
+  
+  /* 渐变文本 */
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent-blue to-blue-600 bg-clip-text text-transparent;
+  }
+  
+  /* 玻璃效果 */
+  .glass {
+    @apply backdrop-blur-sm bg-white/80 border border-white/20;
+  }
+}
+
+/* 动画 */
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.2s ease-out;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .mobile-hidden {
+    @apply hidden;
+  }
+  
+  .mobile-full {
+    @apply w-full;
+  }
+}
+
+@media (min-width: 769px) {
+  .desktop-hidden {
+    @apply hidden;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* 无障碍支持 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+  .card {
+    @apply border-2 border-soft-black;
+  }
+  
+  .btn-primary {
+    @apply border-2 border-soft-black;
+  }
+}
